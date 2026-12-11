@@ -3,137 +3,781 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heavy Duty Truck Parts Finder | Fast North American Sourcing</title>
+  <title>Find Truck Parts | Fast North American Heavy-Duty Parts Sourcing</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; padding: 2rem 1rem; margin: 0; }
-    .card { background: #1e293b; max-width: 480px; width: 100%; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    h1 { margin-top: 0; font-size: 1.5rem; color: #38bdf8; }
-    p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; }
-    label { display: block; margin-top: 1rem; font-weight: 600; font-size: 0.85rem; color: #e2e8f0; }
-    input, textarea { width: 100%; padding: 0.75rem; margin-top: 0.35rem; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; box-sizing: border-box; }
-    button { width: 100%; padding: 0.85rem; margin-top: 1.5rem; border: none; border-radius: 6px; background: #0284c7; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    button:hover { background: #0369a1; }
-    button:disabled { background: #475569; cursor: not-allowed; }
-    #otp-section, #success-msg { display: none; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #334155; }
-    .status { margin-top: 0.75rem; font-size: 0.85rem; color: #fbbf24; }
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #1e293b;
+      --bg-panel: #131c31;
+      --border: #334155;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-bright: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --success: #4ade80;
+      --warning: #fbbf24;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent-bright); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-bright); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* Hero + Intake Layout */
+    .hero {
+      position: relative;
+      background: linear-gradient(to right, rgba(11, 17, 32, 0.95) 45%, rgba(11, 17, 32, 0.82)),
+                  url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 1.25rem 4rem;
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-copy h1 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-copy p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      max-width: 540px;
+    }
+    .trust-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .trust-item {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+    }
+    .trust-item strong {
+      display: block;
+      color: var(--accent-bright);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+    .trust-item span {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+    }
+
+    /* Form Card */
+    .card {
+      background: var(--bg-card);
+      width: 100%;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
+    }
+    .card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.45rem;
+      color: var(--accent-bright);
+    }
+    .card > p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 1rem;
+    }
+    label {
+      display: block;
+      margin-top: 0.9rem;
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 0.72rem;
+      margin-top: 0.3rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+    }
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+    .consent-box input[type="checkbox"] {
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .legal-trigger {
+      color: var(--accent-bright);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      width: auto;
+      margin: 0;
+      display: inline;
+    }
+    .legal-trigger:hover { color: #7dd3fc; background: none; }
+
+    button.primary-btn {
+      width: 100%;
+      padding: 0.85rem;
+      margin-top: 1.2rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button.primary-btn:hover { background: var(--accent-hover); }
+    button.primary-btn:disabled { background: #475569; cursor: not-allowed; }
+    #otp-section, #success-msg {
+      display: none;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .status {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--warning);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+    .section-header h2 {
+      font-size: 1.9rem;
+      margin: 0 0 0.5rem;
+    }
+    .section-header p {
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    /* How It Works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .step-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 10px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-bright);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+    .step-card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+    .step-card p { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
+
+    /* Visual Parts Grid */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .part-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .part-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .part-card-body { padding: 1.1rem; }
+    .part-card h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--text-main); }
+    .part-card p { margin: 0; font-size: 0.84rem; color: var(--text-dim); }
+
+    /* Brands Strip */
+    .brands-wrapper {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.25rem;
+    }
+    .brands-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.85rem;
+    }
+    .brand-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: #e2e8f0;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    footer {
+      background: #070b14;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.25rem;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Modal Styles for Privacy & Terms */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+    }
+    .modal-header {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 { margin: 0; color: var(--accent-bright); font-size: 1.25rem; }
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .close-modal:hover { color: #fff; }
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .modal-body h4 {
+      color: var(--text-main);
+      margin: 1.25rem 0 0.4rem;
+      font-size: 1rem;
+    }
+    .modal-body h4:first-child { margin-top: 0; }
+    .modal-body p, .modal-body ul { margin: 0 0 0.85rem; }
+    .modal-body ul { padding-left: 1.25rem; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .parts-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+    @media (max-width: 520px) {
+      .parts-grid { grid-template-columns: 1fr; }
+      .trust-points { grid-template-columns: 1fr; }
+      .hero-copy h1 { font-size: 2rem; }
+    }
   </style>
 </head>
 <body>
 
-<div class="card">
-  <h1>Find Your Truck Part Fast</h1>
-  <p>Submit your truck specs and part details below. We broadcast your request across our North American salvage &amp; parts network at zero cost to you.</p>
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">🚛 Find <span>Truck Parts</span></a>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#categories">Components</a>
+        <a href="#brands">Brands</a>
+        <button type="button" class="legal-trigger" onclick="openModal('privacy-modal')">Privacy</button>
+        <button type="button" class="legal-trigger" onclick="openModal('terms-modal')">Terms</button>
+        <a href="#request-form" class="nav-cta">Request a Part</a>
+      </nav>
+    </div>
+  </header>
 
-  <form id="lead-form">
-    <label>Full Name</label>
-    <input type="text" id="name" placeholder="John Doe" required />
+  <!-- Hero Section + Verified Lead Form -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="badge">US &amp; Canada Salvage &amp; Heavy-Duty Network</div>
+        <h1>Stop Calling 20 Yards. Let the Right Part Find You.</h1>
+        <p>Submit your truck specs, VIN, and required component once. We broadcast your verified request directly to commercial salvage yards, rebuilders, and heavy-duty suppliers across North America at zero cost to you.</p>
 
-    <label>Email Address</label>
-    <input type="email" id="email" placeholder="john@trucking.com" required />
+        <div class="trust-points">
+          <div class="trust-item">
+            <strong>100% Free for Buyers</strong>
+            <span>No sourcing fees, markups, or obligation to purchase.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Strict Privacy Protection</strong>
+            <span>We never sell or broker your info to third-party marketers.</span>
+          </div>
+          <div class="trust-item">
+            <strong>OEM, Used &amp; Rebuilt</strong>
+            <span>Source hard-to-find engines, transmissions, axles &amp; ECMs.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Direct Supplier Quotes</strong>
+            <span>Yards holding your exact part contact you directly with pricing.</span>
+          </div>
+        </div>
+      </div>
 
-    <label>Mobile Number (US / Canada)</label>
-    <input type="tel" id="phone" placeholder="+1 416 555 0199" required />
+      <!-- Intake Form Card -->
+      <div class="card" id="request-form">
+        <h2>Find Your Truck Part Fast</h2>
+        <p>Verify your mobile number via SMS so suppliers know your request is serious.</p>
 
-    <label>Truck &amp; Part Details (Year, Make, Model, VIN, Part Needed)</label>
-    <textarea id="details" rows="4" placeholder="e.g. 2019 Freightliner Cascadia, DD15 engine, need used turbo actuator..." required></textarea>
+        <form id="lead-form">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="John Doe" required />
 
-    <div id="recaptcha-container"></div>
-    <button type="submit" id="send-otp-btn">Verify Mobile &amp; Submit Request</button>
-    <div class="status" id="status-text"></div>
-  </form>
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@trucking.com" required />
 
-  <div id="otp-section">
-    <label>Enter 6-Digit SMS Code</label>
-    <input type="text" id="otp-code" placeholder="123456" maxlength="6" />
-    <button type="button" id="verify-otp-btn">Confirm Code &amp; Send Request</button>
+          <label for="phone">Mobile Number (US / Canada)</label>
+          <input type="tel" id="phone" placeholder="+1 416 555 0199" required />
+
+          <label for="details">Truck &amp; Part Details (Year, Make, Model, VIN, Part Needed)</label>
+          <textarea id="details" rows="4" placeholder="e.g. 2019 Freightliner Cascadia, DD15 engine, VIN 1FUJHHDR..., need used turbo actuator..." required></textarea>
+
+          <div class="consent-box">
+            <input type="checkbox" id="legal-consent" required />
+            <span>
+              I agree to the <button type="button" class="legal-trigger" onclick="openModal('terms-modal')">Terms of Service</button> and <button type="button" class="legal-trigger" onclick="openModal('privacy-modal')">Privacy Policy</button>, and consent to receiving a one-time SMS verification code and quotes from matched parts suppliers.
+            </span>
+          </div>
+
+          <div id="recaptcha-container"></div>
+          <button type="submit" class="primary-btn" id="send-otp-btn">Verify Mobile &amp; Submit Request</button>
+          <div class="status" id="status-text"></div>
+        </form>
+
+        <div id="otp-section">
+          <label for="otp-code">Enter 6-Digit SMS Code</label>
+          <input type="text" id="otp-code" placeholder="123456" maxlength="6" />
+          <button type="button" class="primary-btn" id="verify-otp-btn">Confirm Code &amp; Send Request</button>
+        </div>
+
+        <div id="success-msg">
+          <h2 style="color:var(--success); margin-top:0;">Request Verified &amp; Sent!</h2>
+          <p>Your mobile number has been confirmed and your part request is now circulating across our North American supplier network.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="section-header">
+      <h2>How Our Parts Sourcing Network Works</h2>
+      <p>Built for owner-operators, fleet maintenance managers, and heavy-duty repair shops.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Submit Truck &amp; Part Specs</h3>
+        <p>Enter your year, make, model, engine serial or VIN, and the exact component you need to get your rig back on the road.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Quick SMS Verification</h3>
+        <p>Confirm your 6-digit text code so our partner salvage yards know your inquiry is from a real buyer—not spam.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Compare Direct Quotes</h3>
+        <p>Suppliers and dismantlers with matching inventory reach out directly via phone or email with condition, warranty, and freight options.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heavy-Duty Components Visual Grid -->
+  <section class="section" id="categories" style="padding-top: 0;">
+    <div class="section-header">
+      <h2>Heavy-Duty Systems We Source Daily</h2>
+      <p>From late-model emissions components to complete drivetrain assemblies.</p>
+    </div>
+    <div class="parts-grid">
+      <div class="part-card">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80" alt="Diesel Engine and Turbo Components" />
+        <div class="part-card-body">
+          <h3>Engines &amp; Turbos</h3>
+          <p>Complete running take-outs, cylinder heads, VGT turbochargers, injectors, and DPF/DEF aftertreatment units.</p>
+        </div>
+      </div>
+      <div class="part-card">
+        <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=700&q=80" alt="Heavy Duty Transmission and Drivetrain" />
+        <div class="part-card-body">
+          <h3>Transmissions &amp; Axles</h3>
+          <p>Automated &amp; manual gearboxes, front steer axles, tandem rear cutoffs, differentials, and driveshafts.</p>
+        </div>
+      </div>
+      <div class="part-card">
+        <img src="https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&fit=crop&w=700&q=80" alt="Commercial Truck Repair Shop and Chassis" />
+        <div class="part-card-body">
+          <h3>Steering, Brakes &amp; Air</h3>
+          <p>Steering gearboxes, ABS modulators, air compressors, suspension air springs, and fifth-wheel assemblies.</p>
+        </div>
+      </div>
+      <div class="part-card">
+        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=700&q=80" alt="Class 8 Semi Truck Cab and Body Panels" />
+        <div class="part-card-body">
+          <h3>Cabs, Hoods &amp; ECMs</h3>
+          <p>Fiberglass hoods, bumpers, doors, sleeper panels, wiring harnesses, and programmed engine control modules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Supported -->
+  <section class="brands-wrapper" id="brands">
+    <div class="section-header" style="margin-bottom: 1.75rem;">
+      <h2>Popular Truck &amp; Component Brands Covered</h2>
+      <p>Sourcing OEM, aftermarket, and tested salvage parts across all major North American platforms.</p>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-pill">Freightliner</div>
+      <div class="brand-pill">Peterbilt</div>
+      <div class="brand-pill">Kenworth</div>
+      <div class="brand-pill">Volvo Trucks</div>
+      <div class="brand-pill">Mack</div>
+      <div class="brand-pill">International</div>
+      <div class="brand-pill">Western Star</div>
+      <div class="brand-pill">Cummins</div>
+      <div class="brand-pill">Detroit Diesel</div>
+      <div class="brand-pill">Caterpillar</div>
+      <div class="brand-pill">PACCAR</div>
+      <div class="brand-pill">Eaton Fuller</div>
+      <div class="brand-pill">Meritor</div>
+      <div class="brand-pill">Allison</div>
+      <div class="brand-pill">Bendix</div>
+      <div class="brand-pill">Hino &amp; Isuzu</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--text-main);">Find Truck Parts</strong> &mdash; North American Heavy-Duty Parts Sourcing Network.<br />
+        <span>&copy; 2026 Find Truck Parts. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#request-form" style="color: var(--text-dim); text-decoration: none;">Submit Request</a>
+        <button type="button" class="legal-trigger" onclick="openModal('privacy-modal')">Privacy Policy</button>
+        <button type="button" class="legal-trigger" onclick="openModal('terms-modal')">Terms of Service</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRIVACY POLICY MODAL -->
+  <div class="modal-backdrop" id="privacy-modal" onclick="closeModalOnBackdrop(event, 'privacy-modal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Privacy Policy &amp; Data Protection Commitment</h3>
+        <button type="button" class="close-modal" onclick="closeModal('privacy-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Effective Date:</strong> December 2026</p>
+        <p>At <strong>Find Truck Parts</strong>, we respect the privacy of owner-operators, fleet managers, and repair facilities. This Privacy Policy explains exactly what information we collect, how it is protected, and the strict limits on how it is shared.</p>
+
+        <h4>1. Zero Sale or Brokering of Personal Information</h4>
+        <p><strong>We do not sell, rent, lease, or trade your personal or business contact information to data brokers, marketing agencies, or unrelated third parties.</strong> Your name, email address, phone number, and vehicle details are never added to third-party promotional lists.</p>
+
+        <h4>2. Purpose-Limited Sharing to Fulfill Your Request</h4>
+        <p>We share your submitted request details (name, phone number, email, vehicle specifications, VIN, and requested part) <strong>strictly and exclusively</strong> with vetted commercial salvage yards, dismantlers, rebuilders, and heavy-duty parts suppliers within our sourcing network for the sole purpose of locating, quoting, and fulfilling the specific part request you initiated.</p>
+
+        <h4>3. Information We Collect</h4>
+        <ul>
+          <li><strong>Contact Details:</strong> Name, email address, and mobile phone number (verified via one-time SMS passcode to prevent automated spam).</li>
+          <li><strong>Vehicle &amp; Component Data:</strong> Year, make, model, engine type, VIN, and part descriptions needed to verify fitment and cross-reference inventory.</li>
+        </ul>
+
+        <h4>4. Data Security &amp; Retention</h4>
+        <p>Submitted requests are transmitted over encrypted HTTPS connections and stored in access-controlled records solely for active part sourcing, network quality assurance, and audit logging. You may request deletion of your contact record at any time by replying to your confirmation email.</p>
+
+        <h4>5. Disclaimer Regarding Third-Party Suppliers</h4>
+        <p>Once your request is matched and routed to independent parts suppliers or salvage yards so they may provide you with quotes, those independent vendors handle your inquiry under their own business practices. While we vet network participants, Find Truck Parts does not control the internal systems of independent yards.</p>
+      </div>
+    </div>
   </div>
 
-  <div id="success-msg">
-    <h2 style="color:#4ade80; margin-top:0;">Request Verified &amp; Sent!</h2>
-    <p>Your mobile number has been confirmed and your part request is now circulating across our supplier network.</p>
+  <!-- TERMS OF SERVICE MODAL -->
+  <div class="modal-backdrop" id="terms-modal" onclick="closeModalOnBackdrop(event, 'terms-modal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Terms of Service &amp; Limitation of Liability</h3>
+        <button type="button" class="close-modal" onclick="closeModal('terms-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Effective Date:</strong> December 2026</p>
+        <p>By submitting a parts inquiry through <strong>Find Truck Parts</strong> ("Service"), you agree to the following Terms of Service.</p>
+
+        <h4>1. Role as a Sourcing Intermediary</h4>
+        <p>Find Truck Parts operates strictly as an information and lead-routing platform connecting parts buyers with independent commercial salvage yards, dismantlers, and heavy-duty parts suppliers across the United States and Canada. <strong>We do not own, inspect, warehouse, sell, or ship parts, nor are we a party to any transaction between you and any supplier.</strong></p>
+
+        <h4>2. Authorization to Share Request Details</h4>
+        <p>By verifying your mobile number and submitting a request, you explicitly authorize Find Truck Parts to transmit your contact details and vehicle/part specifications to participating suppliers via phone, SMS, or email so they can respond with availability and pricing quotes.</p>
+
+        <h4>3. No Warranties on Quotes, Fitment, or Part Condition</h4>
+        <p>All quotes, OEM cross-references, part grades, warranties, shipping timelines, and payment terms are provided solely by independent third-party suppliers. You are solely responsible for verifying part compatibility, VIN match, and supplier credentials prior to purchasing.</p>
+
+        <h4>4. Limitation of Liability &amp; Release</h4>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, FIND TRUCK PARTS, ITS OWNERS, OPERATORS, AND AFFILIATES SHALL NOT BE HELD LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL, OR PUNITIVE DAMAGES—INCLUDING, WITHOUT LIMITATION, VEHICLE DOWNTIME, LOST REVENUE, LOST PROFITS, SHIPPING DELAYS, DEFECTIVE OR INCORRECT PARTS, OR ANY LOSS, MISUSE, OR UNAUTHORIZED DISCLOSURE OF INFORMATION ARISING FROM OR RELATED TO THE TRANSMISSION OF YOUR REQUEST TO THIRD-PARTY SUPPLIERS OR YOUR USE OF THIS SERVICE. THIS SERVICE IS PROVIDED ON AN "AS-IS" AND "AS-AVAILABLE" BASIS WITHOUT WARRANTIES OF ANY KIND.</p>
+
+        <h4>5. Indemnification</h4>
+        <p>You agree to indemnify and hold harmless Find Truck Parts from any claims, disputes, damages, or expenses arising out of your transactions or communications with third-party suppliers or your submission of inaccurate vehicle or contact information.</p>
+      </div>
+    </div>
   </div>
-</div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyDxuvq3yeJR5gThmvEf4QKaRRJ8aaumaYE",
-    authDomain: "trucker-parts-intake.firebaseapp.com",
-    projectId: "trucker-parts-intake",
-    storageBucket: "trucker-parts-intake.firebasestorage.app",
-    messagingSenderId: "306976137547",
-    appId: "1:306976137547:web:b2072a18261e38d0cec8ce"
-  };
-
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweKpwCfkdMYc6If4dt2q0pIERbXbciThJxIg-j5MjJ40u8ds7zOb0oRBC5i6b_AWTg/exec";
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  let confirmationResult = null;
-
-  window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
-
-  const formatPhone = (raw) => {
-    const digits = raw.replace(/\D/g, '');
-    return digits.length === 10 ? `+1${digits}` : `+${digits}`;
-  };
-
-  document.getElementById('lead-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('send-otp-btn');
-    const status = document.getElementById('status-text');
-    const phone = formatPhone(document.getElementById('phone').value);
-
-    btn.disabled = true;
-    status.textContent = "Sending verification code via SMS...";
-
-    try {
-      confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
-      status.textContent = "Code sent! Check your messages.";
-      document.getElementById('otp-section').style.display = 'block';
-    } catch (err) {
-      status.textContent = "Error: " + err.message;
-      btn.disabled = false;
+  <!-- UI Modal Script -->
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
     }
-  });
-
-  document.getElementById('verify-otp-btn').addEventListener('click', async () => {
-    const code = document.getElementById('otp-code').value.trim();
-    const verifyBtn = document.getElementById('verify-otp-btn');
-    const status = document.getElementById('status-text');
-
-    verifyBtn.disabled = true;
-    status.textContent = "Verifying code...";
-
-    try {
-      await confirmationResult.confirm(code);
-      status.textContent = "Phone verified! Submitting your part request...";
-
-      const payload = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        phone: formatPhone(document.getElementById('phone').value),
-        details: document.getElementById('details').value
-      };
-
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-
-      document.getElementById('lead-form').style.display = 'none';
-      document.getElementById('otp-section').style.display = 'none';
-      document.getElementById('success-msg').style.display = 'block';
-    } catch (err) {
-      status.textContent = "Invalid code. Please try again.";
-      verifyBtn.disabled = false;
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
     }
-  });
-</script>
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+  </script>
+
+  <!-- Firebase & Webhook Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDxuvq3yeJR5gThmvEf4QKaRRJ8aaumaYE",
+      authDomain: "trucker-parts-intake.firebaseapp.com",
+      projectId: "trucker-parts-intake",
+      storageBucket: "trucker-parts-intake.firebasestorage.app",
+      messagingSenderId: "306976137547",
+      appId: "1:306976137547:web:b2072a18261e38d0cec8ce"
+    };
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweKpwCfkdMYc6If4dt2q0pIERbXbciThJxIg-j5MjJ40u8ds7zOb0oRBC5i6b_AWTg/exec";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    let confirmationResult = null;
+
+    window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+
+    const formatPhone = (raw) => {
+      const digits = raw.replace(/\D/g, '');
+      return digits.length === 10 ? `+1${digits}` : `+${digits}`;
+    };
+
+    document.getElementById('lead-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('send-otp-btn');
+      const status = document.getElementById('status-text');
+      const phone = formatPhone(document.getElementById('phone').value);
+
+      btn.disabled = true;
+      status.textContent = "Sending verification code via SMS...";
+
+      try {
+        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        status.textContent = "Code sent! Check your messages.";
+        document.getElementById('otp-section').style.display = 'block';
+      } catch (err) {
+        status.textContent = "Error: " + err.message;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('verify-otp-btn').addEventListener('click', async () => {
+      const code = document.getElementById('otp-code').value.trim();
+      const verifyBtn = document.getElementById('verify-otp-btn');
+      const status = document.getElementById('status-text');
+
+      verifyBtn.disabled = true;
+      status.textContent = "Verifying code...";
+
+      try {
+        await confirmationResult.confirm(code);
+        status.textContent = "Phone verified! Submitting your part request...";
+
+        const payload = {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          phone: formatPhone(document.getElementById('phone').value),
+          details: document.getElementById('details').value
+        };
+
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('lead-form').style.display = 'none';
+        document.getElementById('otp-section').style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } catch (err) {
+        status.textContent = "Invalid code. Please try again.";
+        verifyBtn.disabled = false;
+      }
+    });
+  </script>
 
 </body>
 </html>
