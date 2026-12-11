@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heavy Duty Truck Parts Finder | Fast North American Sourcing</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; padding: 2rem 1rem; margin: 0; }
+    .card { background: #1e293b; max-width: 480px; width: 100%; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    h1 { margin-top: 0; font-size: 1.5rem; color: #38bdf8; }
+    p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; }
+    label { display: block; margin-top: 1rem; font-weight: 600; font-size: 0.85rem; color: #e2e8f0; }
+    input, textarea { width: 100%; padding: 0.75rem; margin-top: 0.35rem; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; box-sizing: border-box; }
+    button { width: 100%; padding: 0.85rem; margin-top: 1.5rem; border: none; border-radius: 6px; background: #0284c7; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #0369a1; }
+    button:disabled { background: #475569; cursor: not-allowed; }
+    #otp-section, #success-msg { display: none; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #334155; }
+    .status { margin-top: 0.75rem; font-size: 0.85rem; color: #fbbf24; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Find Your Truck Part Fast</h1>
+  <p>Submit your truck specs and part details below. We broadcast your request across our North American salvage &amp; parts network at zero cost to you.</p>
+
+  <form id="lead-form">
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="John Doe" required />
+
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="john@trucking.com" required />
+
+    <label>Mobile Number (US / Canada)</label>
+    <input type="tel" id="phone" placeholder="+1 416 555 0199" required />
+
+    <label>Truck &amp; Part Details (Year, Make, Model, VIN, Part Needed)</label>
+    <textarea id="details" rows="4" placeholder="e.g. 2019 Freightliner Cascadia, DD15 engine, need used turbo actuator..." required></textarea>
+
+    <div id="recaptcha-container"></div>
+    <button type="submit" id="send-otp-btn">Verify Mobile &amp; Submit Request</button>
+    <div class="status" id="status-text"></div>
+  </form>
+
+  <div id="otp-section">
+    <label>Enter 6-Digit SMS Code</label>
+    <input type="text" id="otp-code" placeholder="123456" maxlength="6" />
+    <button type="button" id="verify-otp-btn">Confirm Code &amp; Send Request</button>
+  </div>
+
+  <div id="success-msg">
+    <h2 style="color:#4ade80; margin-top:0;">Request Verified &amp; Sent!</h2>
+    <p>Your mobile number has been confirmed and your part request is now circulating across our supplier network.</p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDxuvq3yeJR5gThmvEf4QKaRRJ8aaumaYE",
+    authDomain: "https://firebaseapp.com",
+    projectId: "trucker-parts-intake",
+    storageBucket: "trucker-parts-intake.firebasestorage.app",
+    messagingSenderId: "306976137547",
+    appId: "1:306976137547:web:b2072a18261e38d0cec8ce"
+  };
+
+  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+  const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  let confirmationResult = null;
+
+  window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+
+  const formatPhone = (raw) => {
+    const digits = raw.replace(/\D/g, '');
+    return digits.length === 10 ? `+1${digits}` : `+${digits}`;
+  };
+
+  document.getElementById('lead-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('send-otp-btn');
+    const status = document.getElementById('status-text');
+    const phone = formatPhone(document.getElementById('phone').value);
+
+    btn.disabled = true;
+    status.textContent = "Sending verification code via SMS...";
+
+    try {
+      confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+      status.textContent = "Code sent! Check your messages.";
+      document.getElementById('otp-section').style.display = 'block';
+    } catch (err) {
+      status.textContent = "Error: " + err.message;
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('verify-otp-btn').addEventListener('click', async () => {
+    const code = document.getElementById('otp-code').value.trim();
+    const verifyBtn = document.getElementById('verify-otp-btn');
+    const status = document.getElementById('status-text');
+
+    verifyBtn.disabled = true;
+    status.textContent = "Verifying code...";
+
+    try {
+      await confirmationResult.confirm(code);
+      status.textContent = "Phone verified! Submitting your part request...";
+
+      const payload = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: formatPhone(document.getElementById('phone').value),
+        details: document.getElementById('details').value
+      };
+
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById('lead-form').style.display = 'none';
+      document.getElementById('otp-section').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    } catch (err) {
+      status.textContent = "Invalid code. Please try again.";
+      verifyBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
