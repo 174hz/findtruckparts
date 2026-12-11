@@ -55,20 +55,19 @@
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://gstatic.com";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDxuvq3yeJR5gThmvEf4QKaRRJ8aaumaYE",
-    authDomain: "https://firebaseapp.com",
+    authDomain: "trucker-parts-intake.firebaseapp.com",
     projectId: "trucker-parts-intake",
     storageBucket: "trucker-parts-intake.firebasestorage.app",
     messagingSenderId: "306976137547",
     appId: "1:306976137547:web:b2072a18261e38d0cec8ce"
   };
 
-  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
-  const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8yp1hm5v2x-Ht-k-8CD4Q3zqLmQuf5r9am_t7vF-d4XJ0JqNuKfZ41ZZcjFSozGfiWA/exec";
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
