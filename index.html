@@ -67,7 +67,7 @@
     appId: "1:306976137547:web:b2072a18261e38d0cec8ce"
   };
 
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8yp1hm5v2x-Ht-k-8CD4Q3zqLmQuf5r9am_t7vF-d4XJ0JqNuKfZ41ZZcjFSozGfiWA/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweKpwCfkdMYc6If4dt2q0pIERbXbciThJxIg-j5MjJ40u8ds7zOb0oRBC5i6b_AWTg/exec";
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -121,7 +121,7 @@
       await fetch(SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
 
